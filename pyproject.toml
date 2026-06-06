@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "klt"
+version = "0.1.0"
+description = "An extensible NLP toolkit for Kenyan languages."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+  {name = "Kenyan Languages Toolkit contributors"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.100", "uvicorn>=0.22"]
+dev = ["pytest>=7.0", "black", "flake8"]
+
+[project.scripts]
+klt = "klt.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["klt*"]
+
+[tool.setuptools.package-data]
+"klt.data" = ["*.txt"]
+
+[tool.klt]
+default_language = "swahili"
+log_level = "WARNING"
