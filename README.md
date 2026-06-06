@@ -1,6 +1,6 @@
 # Kenyan Languages Toolkit
 
-Kenyan Languages Toolkit (`klt`) is a small, extensible Python NLP library for Kenyan languages. It currently supports Swahili, Kikuyu, Luo, and Kamba with tokenization, stopword removal, a CLI, and a service-ready registry layer.
+Kenyan Languages Toolkit (`klt`) is a small, extensible Python NLP library for Kenyan languages. It currently supports Swahili, Kikuyu, Luo, Kamba, Kalenjin, Luhya, Maasai, Meru, and Somali with tokenization, stopword removal, a CLI, and a service-ready registry layer.
 
 ## Installation
 

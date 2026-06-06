@@ -12,6 +12,15 @@ from klt.core.registry import get_language, process_text
         ("kikuyu", "Ũhoro-wa-rũciinĩ!", ["ũhoro-wa-rũciinĩ"]),
         ("luo", "Chieng' maber, kod piny.", ["chieng'", "maber", "kod", "piny"]),
         ("kamba", "Mũndũ-wa Kitui.", ["mũndũ-wa", "kitui"]),
+        ("kalenjin", "Chamgei, lakwet-ab emet!", ["chamgei", "lakwet-ab", "emet"]),
+        ("luhya", "Mulembe, omwana-wa ingo.", ["mulembe", "omwana-wa", "ingo"]),
+        ("maasai", "Supa, enkaji-ino!", ["supa", "enkaji-ino"]),
+        ("meru", "Muuga, muntu-wa Meru.", ["muuga", "muntu-wa", "meru"]),
+        (
+            "somali",
+            "Nabad, iyo waad mahadsan tahay.",
+            ["nabad", "iyo", "waad", "mahadsan", "tahay"],
+        ),
     ],
 )
 def test_tokenize_language_text(language, text, expected):
@@ -25,6 +34,11 @@ def test_tokenize_language_text(language, text, expected):
         ("kikuyu", ["ũhoro", "na", "mwega"], ["ũhoro", "mwega"]),
         ("luo", ["chieng'", "maber", "kod"], ["maber"]),
         ("kamba", ["mũndũ", "mwega", "na"], ["mwega"]),
+        ("kalenjin", ["chamgei", "ak", "mising"], ["chamgei"]),
+        ("luhya", ["mulembe", "na", "kandi"], ["mulembe"]),
+        ("maasai", ["supa", "naa", "oleng"], ["supa"]),
+        ("meru", ["muuga", "na", "mono"], ["muuga"]),
+        ("somali", ["nabad", "iyo", "hadda"], ["nabad"]),
     ],
 )
 def test_remove_stopwords(language, tokens, expected):
@@ -38,6 +52,11 @@ def test_remove_stopwords(language, tokens, expected):
         ("kikuyu", "Ũhoro na mwega", ["ũhoro", "mwega"]),
         ("luo", "Chieng' maber kod piny", ["maber"]),
         ("kamba", "Mũndũ mwega na Kitui", ["mwega", "kitui"]),
+        ("kalenjin", "Chamgei ak missing", ["chamgei"]),
+        ("luhya", "Mulembe na kandi", ["mulembe"]),
+        ("maasai", "Supa naa oleng", ["supa"]),
+        ("meru", "Muuga na mono", ["muuga"]),
+        ("somali", "Nabad iyo hadda", ["nabad"]),
     ],
 )
 def test_tokenize_and_remove_stopwords(language, text, expected):
@@ -69,6 +88,14 @@ def test_process_text_service_layer():
 
 def test_language_names_include_data_versions():
     assert get_language("swahili").name == "Swahili (data v1.0.0)"
+
+
+def test_new_languages_are_discovered_with_versions():
+    assert get_language("kalenjin").name == "Kalenjin (data v1.0.0)"
+    assert get_language("luhya").name == "Luhya (data v1.0.0)"
+    assert get_language("maasai").name == "Maasai (data v1.0.0)"
+    assert get_language("meru").name == "Meru (data v1.0.0)"
+    assert get_language("somali").name == "Somali (data v1.0.0)"
 
 
 def test_unknown_language_error_lists_supported_languages():
